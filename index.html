@@ -1,0 +1,2055 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0,
+      maximum-scale=1.0, user-scalable=no">
+
+<meta name="theme-color" content="#075e45">
+
+<title>القرآن الكريم</title>
+
+<!-- صورة التطبيق -->
+<link rel="icon" type="image/png" href="images.png">
+<link rel="apple-touch-icon" href="images.png">
+
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="القرآن الكريم">
+
+<style>
+
+/* =====================================================
+   RESET
+===================================================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    -webkit-tap-highlight-color:transparent;
+}
+
+html{
+    width:100%;
+    overflow-x:hidden;
+}
+
+body{
+    width:100%;
+    min-width:0;
+    overflow-x:hidden;
+
+    font-family:
+        Tahoma,
+        Arial,
+        sans-serif;
+
+    background:#f3f7f5;
+    color:#17231e;
+
+    padding-bottom:190px;
+
+    transition:
+        background .3s,
+        color .3s;
+}
+
+
+/* =====================================================
+   COLORS
+===================================================== */
+
+:root{
+
+    --green:#075e45;
+    --green2:#0a8060;
+    --green3:#0b9670;
+
+    --background:#f3f7f5;
+    --card:#ffffff;
+
+    --text:#17231e;
+    --muted:#78847f;
+
+    --border:#e2e9e5;
+
+}
+
+
+/* =====================================================
+   HEADER
+===================================================== */
+
+.header{
+
+    width:100%;
+
+    position:relative;
+
+    overflow:hidden;
+
+    text-align:center;
+
+    color:white;
+
+    padding:
+        28px
+        14px
+        35px;
+
+    border-radius:
+        0 0 30px 30px;
+
+    background:
+        linear-gradient(
+            145deg,
+            #064d3b,
+            #087657,
+            #0a906c
+        );
+
+    box-shadow:
+        0 8px 25px
+        rgba(0,80,60,.18);
+
+}
+
+
+/* =====================================================
+   HEADER DECORATION
+===================================================== */
+
+.header::before{
+
+    content:"";
+
+    position:absolute;
+
+    width:180px;
+    height:180px;
+
+    border:
+        1px solid
+        rgba(255,255,255,.10);
+
+    border-radius:50%;
+
+    top:-100px;
+    right:-60px;
+
+}
+
+.header::after{
+
+    content:"";
+
+    position:absolute;
+
+    width:230px;
+    height:230px;
+
+    border:
+        1px solid
+        rgba(255,255,255,.08);
+
+    border-radius:50%;
+
+    bottom:-180px;
+    left:-80px;
+
+}
+
+
+/* =====================================================
+   APP LOGO
+===================================================== */
+
+.app-logo{
+
+    position:relative;
+
+    z-index:10;
+
+    display:block;
+
+    width:85px;
+    height:85px;
+
+    margin:
+        0 auto
+        12px;
+
+    object-fit:cover;
+
+    border-radius:20px;
+
+    border:
+        3px solid
+        rgba(255,255,255,.85);
+
+    box-shadow:
+        0 6px 18px
+        rgba(0,0,0,.20);
+
+}
+
+
+/* =====================================================
+   HEADER TEXT
+===================================================== */
+
+.header h1{
+
+    position:relative;
+
+    z-index:10;
+
+    font-size:
+        clamp(
+            23px,
+            7vw,
+            30px
+        );
+
+    font-weight:800;
+
+    line-height:1.4;
+
+    margin-bottom:5px;
+
+}
+
+.header p{
+
+    position:relative;
+
+    z-index:10;
+
+    font-size:
+        clamp(
+            12px,
+            3.5vw,
+            15px
+        );
+
+    color:
+        rgba(255,255,255,.88);
+
+}
+
+
+/* =====================================================
+   CONTAINER
+===================================================== */
+
+.container{
+
+    width:100%;
+
+    max-width:760px;
+
+    margin:auto;
+
+    padding:
+        14px 12px;
+
+}
+
+
+/* =====================================================
+   SEARCH
+===================================================== */
+
+.search-box{
+
+    width:100%;
+
+    position:relative;
+
+    margin-bottom:12px;
+
+}
+
+.search{
+
+    width:100%;
+
+    height:52px;
+
+    border:
+        1px solid
+        var(--border);
+
+    outline:none;
+
+    border-radius:16px;
+
+    background:white;
+
+    color:var(--text);
+
+    padding:
+        0 48px
+        0 14px;
+
+    font-size:16px;
+
+    box-shadow:
+        0 4px 15px
+        rgba(0,0,0,.05);
+
+}
+
+.search:focus{
+
+    border-color:
+        rgba(7,94,69,.45);
+
+}
+
+
+/* =====================================================
+   SEARCH ICON
+===================================================== */
+
+.search-icon{
+
+    position:absolute;
+
+    right:17px;
+    top:17px;
+
+    width:17px;
+    height:17px;
+
+    border:
+        3px solid
+        var(--green);
+
+    border-radius:50%;
+
+    pointer-events:none;
+
+}
+
+.search-icon::after{
+
+    content:"";
+
+    position:absolute;
+
+    width:8px;
+    height:3px;
+
+    right:-6px;
+    bottom:-3px;
+
+    background:var(--green);
+
+    transform:
+        rotate(45deg);
+
+    border-radius:3px;
+
+}
+
+
+/* =====================================================
+   TABS
+===================================================== */
+
+.tabs{
+
+    width:100%;
+
+    display:grid;
+
+    grid-template-columns:
+        1fr
+        1fr
+        55px;
+
+    gap:7px;
+
+    margin-bottom:13px;
+
+}
+
+.tab{
+
+    height:46px;
+
+    min-width:0;
+
+    border:0;
+
+    border-radius:14px;
+
+    background:white;
+
+    color:var(--green);
+
+    font-size:13px;
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+    white-space:nowrap;
+
+    overflow:hidden;
+
+}
+
+.tab.active{
+
+    background:
+        linear-gradient(
+            135deg,
+            var(--green),
+            var(--green2)
+        );
+
+    color:white;
+
+}
+
+
+/* =====================================================
+   SURAH LIST
+===================================================== */
+
+#surahList{
+
+    width:100%;
+
+}
+
+
+/* =====================================================
+   SURAH CARD
+===================================================== */
+
+.surah{
+
+    width:100%;
+
+    min-width:0;
+
+    min-height:69px;
+
+    display:flex;
+
+    align-items:center;
+
+    gap:7px;
+
+    padding:9px;
+
+    margin-bottom:8px;
+
+    border-radius:17px;
+
+    background:var(--card);
+
+    border:
+        1px solid
+        rgba(0,0,0,.035);
+
+    box-shadow:
+        0 3px 13px
+        rgba(0,0,0,.045);
+
+    transition:
+        transform .15s;
+
+}
+
+.surah:active{
+
+    transform:scale(.985);
+
+}
+
+
+/* =====================================================
+   NUMBER
+===================================================== */
+
+.number{
+
+    width:42px;
+
+    min-width:42px;
+
+    height:42px;
+
+    position:relative;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    color:var(--green);
+
+    font-size:11px;
+
+    font-weight:bold;
+
+}
+
+.number::before{
+
+    content:"";
+
+    position:absolute;
+
+    width:37px;
+
+    height:37px;
+
+    border:
+        2px solid
+        #cce6dc;
+
+    transform:
+        rotate(45deg);
+
+    border-radius:7px;
+
+}
+
+.number span{
+
+    position:relative;
+
+    z-index:2;
+
+}
+
+
+/* =====================================================
+   INFO
+===================================================== */
+
+.info{
+
+    flex:1;
+
+    min-width:0;
+
+}
+
+.info h3{
+
+    width:100%;
+
+    color:var(--text);
+
+    font-size:15px;
+
+    font-weight:800;
+
+    margin-bottom:3px;
+
+    white-space:nowrap;
+
+    overflow:hidden;
+
+    text-overflow:ellipsis;
+
+}
+
+.info small{
+
+    color:var(--muted);
+
+    font-size:10px;
+
+}
+
+
+/* =====================================================
+   PLAY BUTTON
+===================================================== */
+
+.play-btn{
+
+    width:40px;
+
+    min-width:40px;
+
+    height:40px;
+
+    border:0;
+
+    border-radius:50%;
+
+    background:
+        linear-gradient(
+            135deg,
+            var(--green),
+            var(--green2)
+        );
+
+    position:relative;
+
+    cursor:pointer;
+
+    box-shadow:
+        0 4px 10px
+        rgba(7,94,69,.18);
+
+}
+
+.play-icon{
+
+    position:absolute;
+
+    left:15px;
+
+    top:11px;
+
+    width:0;
+
+    height:0;
+
+    border-top:
+        9px solid transparent;
+
+    border-bottom:
+        9px solid transparent;
+
+    border-left:
+        13px solid white;
+
+}
+
+
+/* =====================================================
+   FAVORITE
+===================================================== */
+
+.favorite-btn{
+
+    width:38px;
+
+    min-width:38px;
+
+    height:38px;
+
+    border:0;
+
+    background:transparent;
+
+    cursor:pointer;
+
+    position:relative;
+
+}
+
+.heart{
+
+    position:absolute;
+
+    width:16px;
+
+    height:16px;
+
+    left:10px;
+
+    top:11px;
+
+    background:#b9c4bf;
+
+    transform:
+        rotate(-45deg);
+
+    border-radius:
+        4px 0 0 4px;
+
+}
+
+.heart::before,
+.heart::after{
+
+    content:"";
+
+    position:absolute;
+
+    width:16px;
+
+    height:16px;
+
+    background:inherit;
+
+    border-radius:50%;
+
+}
+
+.heart::before{
+
+    top:-8px;
+
+    left:0;
+
+}
+
+.heart::after{
+
+    top:0;
+
+    left:8px;
+
+}
+
+.favorite-btn.active .heart{
+
+    background:#e2ae20;
+
+}
+
+
+/* =====================================================
+   EMPTY
+===================================================== */
+
+.empty{
+
+    width:100%;
+
+    padding:35px 15px;
+
+    text-align:center;
+
+    color:var(--muted);
+
+    background:white;
+
+    border-radius:18px;
+
+}
+
+
+/* =====================================================
+   PLAYER
+===================================================== */
+
+.player{
+
+    position:fixed;
+
+    z-index:1000;
+
+    left:6px;
+
+    right:6px;
+
+    bottom:
+        calc(
+            6px +
+            env(safe-area-inset-bottom)
+        );
+
+    width:auto;
+
+    max-width:760px;
+
+    margin:auto;
+
+    padding:9px;
+
+    border-radius:19px;
+
+    background:
+        rgba(255,255,255,.97);
+
+    backdrop-filter:
+        blur(15px);
+
+    box-shadow:
+        0 8px 30px
+        rgba(0,0,0,.18);
+
+    border:
+        1px solid
+        rgba(0,0,0,.07);
+
+}
+
+
+/* =====================================================
+   PLAYER TITLE
+===================================================== */
+
+.player-title{
+
+    width:100%;
+
+    text-align:center;
+
+    color:var(--green);
+
+    font-size:13px;
+
+    font-weight:bold;
+
+    margin-bottom:4px;
+
+    white-space:nowrap;
+
+    overflow:hidden;
+
+    text-overflow:ellipsis;
+
+}
+
+
+/* =====================================================
+   AUDIO
+===================================================== */
+
+audio{
+
+    display:block;
+
+    width:100%;
+
+    max-width:100%;
+
+    height:34px;
+
+}
+
+
+/* =====================================================
+   PLAYER CONTROLS
+===================================================== */
+
+.controls{
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    gap:12px;
+
+    margin-top:5px;
+
+}
+
+.control{
+
+    width:40px;
+
+    min-width:40px;
+
+    height:40px;
+
+    border:0;
+
+    border-radius:50%;
+
+    background:#e7f1ed;
+
+    cursor:pointer;
+
+    position:relative;
+
+}
+
+.control.main{
+
+    width:46px;
+
+    min-width:46px;
+
+    height:46px;
+
+    background:
+        linear-gradient(
+            135deg,
+            var(--green),
+            var(--green2)
+        );
+
+}
+
+
+/* =====================================================
+   PLAYER PLAY
+===================================================== */
+
+.main-play{
+
+    position:absolute;
+
+    left:18px;
+
+    top:13px;
+
+    width:0;
+
+    height:0;
+
+    border-top:
+        10px solid transparent;
+
+    border-bottom:
+        10px solid transparent;
+
+    border-left:
+        14px solid white;
+
+}
+
+
+/* =====================================================
+   PREVIOUS
+===================================================== */
+
+.prev-icon{
+
+    position:absolute;
+
+    top:12px;
+
+    right:12px;
+
+    width:0;
+
+    height:0;
+
+    border-top:
+        8px solid transparent;
+
+    border-bottom:
+        8px solid transparent;
+
+    border-right:
+        11px solid var(--green);
+
+}
+
+.prev-icon::after{
+
+    content:"";
+
+    position:absolute;
+
+    width:3px;
+
+    height:16px;
+
+    right:-15px;
+
+    top:-8px;
+
+    background:var(--green);
+
+}
+
+
+/* =====================================================
+   NEXT
+===================================================== */
+
+.next-icon{
+
+    position:absolute;
+
+    top:12px;
+
+    left:12px;
+
+    width:0;
+
+    height:0;
+
+    border-top:
+        8px solid transparent;
+
+    border-bottom:
+        8px solid transparent;
+
+    border-left:
+        11px solid var(--green);
+
+}
+
+.next-icon::after{
+
+    content:"";
+
+    position:absolute;
+
+    width:3px;
+
+    height:16px;
+
+    left:-15px;
+
+    top:-8px;
+
+    background:var(--green);
+
+}
+
+
+/* =====================================================
+   DARK MODE
+===================================================== */
+
+body.dark{
+
+    --background:#0e1512;
+
+    --card:#18211e;
+
+    --text:#f1f7f4;
+
+    --muted:#9baaa4;
+
+    --border:#293832;
+
+    background:#0e1512;
+
+}
+
+body.dark .search,
+body.dark .tab,
+body.dark .surah,
+body.dark .player,
+body.dark .empty{
+
+    background:#18211e;
+
+    color:#f1f7f4;
+
+}
+
+body.dark .info h3{
+
+    color:#f1f7f4;
+
+}
+
+body.dark .number::before{
+
+    border-color:#315448;
+
+}
+
+body.dark .control{
+
+    background:#263630;
+
+}
+
+
+/* =====================================================
+   SMALL PHONES
+===================================================== */
+
+@media(max-width:360px){
+
+    .container{
+
+        padding:
+            11px 8px;
+
+    }
+
+    .tabs{
+
+        grid-template-columns:
+            1fr
+            1fr
+            48px;
+
+    }
+
+    .tab{
+
+        font-size:11px;
+
+    }
+
+    .surah{
+
+        gap:5px;
+
+        padding:7px;
+
+    }
+
+    .number{
+
+        width:38px;
+
+        min-width:38px;
+
+        height:38px;
+
+    }
+
+    .number::before{
+
+        width:34px;
+
+        height:34px;
+
+    }
+
+    .info h3{
+
+        font-size:14px;
+
+    }
+
+    .play-btn{
+
+        width:37px;
+
+        min-width:37px;
+
+        height:37px;
+
+    }
+
+    .favorite-btn{
+
+        width:34px;
+
+        min-width:34px;
+
+    }
+
+    .player{
+
+        left:4px;
+
+        right:4px;
+
+        padding:8px;
+
+    }
+
+    .app-logo{
+
+        width:75px;
+
+        height:75px;
+
+    }
+
+}
+
+
+/* =====================================================
+   TABLETS / PC
+===================================================== */
+
+@media(min-width:700px){
+
+    .container{
+
+        padding:20px;
+
+    }
+
+    .surah{
+
+        min-height:76px;
+
+        padding:12px;
+
+    }
+
+    .info h3{
+
+        font-size:17px;
+
+    }
+
+    .player{
+
+        left:50%;
+
+        right:auto;
+
+        width:
+            min(
+                calc(100% - 20px),
+                760px
+            );
+
+        transform:
+            translateX(-50%);
+
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     HEADER
+===================================================== -->
+
+<header class="header">
+
+    <img
+        src="images.png"
+        class="app-logo"
+        alt="القرآن الكريم"
+    >
+
+    <h1>
+        القرآن الكريم
+    </h1>
+
+    <p>
+        كتاب الله • تلاوة بدون إنترنت
+    </p>
+
+</header>
+
+
+
+<!-- =====================================================
+     MAIN
+===================================================== -->
+
+<main class="container">
+
+
+    <!-- SEARCH -->
+
+    <div class="search-box">
+
+        <div class="search-icon"></div>
+
+        <input
+            id="search"
+            class="search"
+            type="text"
+            placeholder="ابحث عن سورة..."
+            autocomplete="off"
+        >
+
+    </div>
+
+
+
+    <!-- TABS -->
+
+    <div class="tabs">
+
+        <button
+            id="allBtn"
+            class="tab active">
+
+            السور
+
+        </button>
+
+
+        <button
+            id="favBtn"
+            class="tab">
+
+            المفضلة
+
+        </button>
+
+
+        <button
+            id="darkBtn"
+            class="tab"
+            title="الوضع الليلي">
+
+            ☾
+
+        </button>
+
+    </div>
+
+
+
+    <!-- SURAH LIST -->
+
+    <div id="surahList"></div>
+
+
+</main>
+
+
+
+<!-- =====================================================
+     PLAYER
+===================================================== -->
+
+<div class="player">
+
+
+    <div
+        id="playerTitle"
+        class="player-title">
+
+        اختر سورة للتشغيل
+
+    </div>
+
+
+    <audio
+        id="audio"
+        controls
+        preload="none">
+    </audio>
+
+
+    <div class="controls">
+
+
+        <button
+            class="control"
+            id="previous"
+            aria-label="السورة السابقة">
+
+            <div class="prev-icon"></div>
+
+        </button>
+
+
+        <button
+            class="control main"
+            id="play"
+            aria-label="تشغيل">
+
+            <div class="main-play"></div>
+
+        </button>
+
+
+        <button
+            class="control"
+            id="next"
+            aria-label="السورة التالية">
+
+            <div class="next-icon"></div>
+
+        </button>
+
+
+    </div>
+
+
+</div>
+
+
+
+<script>
+
+/* =====================================================
+   SURAH NAMES
+===================================================== */
+
+const surahs = [
+
+"الفاتحة",
+"البقرة",
+"آل عمران",
+"النساء",
+"المائدة",
+"الأنعام",
+"الأعراف",
+"الأنفال",
+"التوبة",
+"يونس",
+"هود",
+"يوسف",
+"الرعد",
+"إبراهيم",
+"الحجر",
+"النحل",
+"الإسراء",
+"الكهف",
+"مريم",
+"طه",
+"الأنبياء",
+"الحج",
+"المؤمنون",
+"النور",
+"الفرقان",
+"الشعراء",
+"النمل",
+"القصص",
+"العنكبوت",
+"الروم",
+"لقمان",
+"السجدة",
+"الأحزاب",
+"سبأ",
+"فاطر",
+"يس",
+"الصافات",
+"ص",
+"الزمر",
+"غافر",
+"فصلت",
+"الشورى",
+"الزخرف",
+"الدخان",
+"الجاثية",
+"الأحقاف",
+"محمد",
+"الفتح",
+"الحجرات",
+"ق",
+"الذاريات",
+"الطور",
+"النجم",
+"القمر",
+"الرحمن",
+"الواقعة",
+"الحديد",
+"المجادلة",
+"الحشر",
+"الممتحنة",
+"الصف",
+"الجمعة",
+"المنافقون",
+"التغابن",
+"الطلاق",
+"التحريم",
+"الملك",
+"القلم",
+"الحاقة",
+"المعارج",
+"نوح",
+"الجن",
+"المزمل",
+"المدثر",
+"القيامة",
+"الإنسان",
+"المرسلات",
+"النبأ",
+"النازعات",
+"عبس",
+"التكوير",
+"الانفطار",
+"المطففين",
+"الانشقاق",
+"البروج",
+"الطارق",
+"الأعلى",
+"الغاشية",
+"الفجر",
+"البلد",
+"الشمس",
+"الليل",
+"الضحى",
+"الشرح",
+"التين",
+"العلق",
+"القدر",
+"البينة",
+"الزلزلة",
+"العاديات",
+"القارعة",
+"التكاثر",
+"العصر",
+"الهمزة",
+"الفيل",
+"قريش",
+"الماعون",
+"الكوثر",
+"الكافرون",
+"النصر",
+"المسد",
+"الإخلاص",
+"الفلق",
+"الناس"
+
+];
+
+
+/* =====================================================
+   VARIABLES
+===================================================== */
+
+let current = 0;
+
+let favorites =
+    JSON.parse(
+        localStorage.getItem(
+            "quranFavorites"
+        ) || "[]"
+    );
+
+
+/* =====================================================
+   ELEMENTS
+===================================================== */
+
+const list =
+    document.getElementById(
+        "surahList"
+    );
+
+const search =
+    document.getElementById(
+        "search"
+    );
+
+const audio =
+    document.getElementById(
+        "audio"
+    );
+
+const playerTitle =
+    document.getElementById(
+        "playerTitle"
+    );
+
+
+/* =====================================================
+   RENDER SURAHS
+===================================================== */
+
+function renderSurahs(items){
+
+    list.innerHTML = "";
+
+
+    if(items.length === 0){
+
+        list.innerHTML =
+            `
+            <div class="empty">
+                لا توجد سورة بهذا الاسم
+            </div>
+            `;
+
+        return;
+
+    }
+
+
+    items.forEach(
+        function(name){
+
+            const index =
+                surahs.indexOf(
+                    name
+                );
+
+
+            const isFavorite =
+                favorites.includes(
+                    index
+                );
+
+
+            const card =
+                document.createElement(
+                    "div"
+                );
+
+
+            card.className =
+                "surah";
+
+
+            card.innerHTML = `
+
+                <div class="number">
+
+                    <span>
+                        ${String(
+                            index + 1
+                        ).padStart(3,"0")}
+                    </span>
+
+                </div>
+
+
+                <div class="info">
+
+                    <h3>
+                        سورة ${name}
+                    </h3>
+
+                    <small>
+                        السورة رقم ${index + 1}
+                    </small>
+
+                </div>
+
+
+                <button
+                    class="favorite-btn
+                    ${isFavorite ? "active" : ""}"
+                    onclick="
+                        toggleFavorite(${index})
+                    "
+                    aria-label="إضافة للمفضلة">
+
+                    <div class="heart"></div>
+
+                </button>
+
+
+                <button
+                    class="play-btn"
+                    onclick="
+                        playSurah(${index})
+                    "
+                    aria-label="تشغيل السورة">
+
+                    <div class="play-icon"></div>
+
+                </button>
+
+            `;
+
+
+            list.appendChild(
+                card
+            );
+
+        }
+    );
+
+}
+
+
+/* =====================================================
+   PLAY SURAH
+===================================================== */
+
+function playSurah(index){
+
+    current = index;
+
+
+    const number =
+        String(
+            index + 1
+        ).padStart(
+            3,
+            "0"
+        );
+
+
+    const name =
+        surahs[index];
+
+
+    /*
+        الملفات المطلوبة:
+
+        audio/001 - الفاتحة.mp3
+        audio/002 - البقرة.mp3
+        ...
+        audio/114 - الناس.mp3
+    */
+
+
+    const fileName =
+        number +
+        " - " +
+        name +
+        ".mp3";
+
+
+    const filePath =
+        "audio/" +
+        fileName;
+
+
+    playerTitle.innerText =
+        "سورة " + name;
+
+
+    audio.src =
+        filePath;
+
+
+    audio.load();
+
+
+    audio.play()
+        .catch(
+            function(error){
+
+                console.error(
+                    error
+                );
+
+                alert(
+                    "تعذر تشغيل السورة.\n\n" +
+                    "تأكد أن الملف موجود داخل مجلد audio:\n\n" +
+                    fileName
+                );
+
+            }
+        );
+
+}
+
+
+/* =====================================================
+   PLAY / PAUSE
+===================================================== */
+
+document
+.getElementById("play")
+.addEventListener(
+    "click",
+    function(){
+
+        if(!audio.src){
+
+            playSurah(
+                current
+            );
+
+            return;
+
+        }
+
+
+        if(audio.paused){
+
+            audio.play();
+
+        }
+        else{
+
+            audio.pause();
+
+        }
+
+    }
+);
+
+
+/* =====================================================
+   NEXT
+===================================================== */
+
+document
+.getElementById("next")
+.addEventListener(
+    "click",
+    function(){
+
+        if(
+            current <
+            surahs.length - 1
+        ){
+
+            current++;
+
+            playSurah(
+                current
+            );
+
+        }
+
+    }
+);
+
+
+/* =====================================================
+   PREVIOUS
+===================================================== */
+
+document
+.getElementById("previous")
+.addEventListener(
+    "click",
+    function(){
+
+        if(current > 0){
+
+            current--;
+
+            playSurah(
+                current
+            );
+
+        }
+
+    }
+);
+
+
+/* =====================================================
+   AUTO NEXT
+===================================================== */
+
+audio.addEventListener(
+    "ended",
+    function(){
+
+        if(
+            current <
+            surahs.length - 1
+        ){
+
+            current++;
+
+            playSurah(
+                current
+            );
+
+        }
+
+    }
+);
+
+
+/* =====================================================
+   FAVORITES
+===================================================== */
+
+function toggleFavorite(index){
+
+    if(
+        favorites.includes(
+            index
+        )
+    ){
+
+        favorites =
+            favorites.filter(
+                function(item){
+
+                    return item !== index;
+
+                }
+            );
+
+    }
+    else{
+
+        favorites.push(
+            index
+        );
+
+    }
+
+
+    localStorage.setItem(
+        "quranFavorites",
+        JSON.stringify(
+            favorites
+        )
+    );
+
+
+    renderSurahs(
+        surahs
+    );
+
+}
+
+
+/* =====================================================
+   SEARCH
+===================================================== */
+
+search.addEventListener(
+    "input",
+    function(){
+
+        const value =
+            search.value.trim();
+
+
+        if(value === ""){
+
+            renderSurahs(
+                surahs
+            );
+
+            return;
+
+        }
+
+
+        const results =
+            surahs.filter(
+                function(name,index){
+
+                    return (
+
+                        name.includes(
+                            value
+                        )
+
+                        ||
+
+                        String(
+                            index + 1
+                        ) === value
+
+                    );
+
+                }
+            );
+
+
+        renderSurahs(
+            results
+        );
+
+    }
+);
+
+
+/* =====================================================
+   ALL SURAHS
+===================================================== */
+
+document
+.getElementById("allBtn")
+.addEventListener(
+    "click",
+    function(){
+
+        this.classList.add(
+            "active"
+        );
+
+
+        document
+        .getElementById("favBtn")
+        .classList.remove(
+            "active"
+        );
+
+
+        renderSurahs(
+            surahs
+        );
+
+    }
+);
+
+
+/* =====================================================
+   FAVORITES TAB
+===================================================== */
+
+document
+.getElementById("favBtn")
+.addEventListener(
+    "click",
+    function(){
+
+        this.classList.add(
+            "active"
+        );
+
+
+        document
+        .getElementById("allBtn")
+        .classList.remove(
+            "active"
+        );
+
+
+        const favoriteList =
+            favorites.map(
+                function(index){
+
+                    return surahs[
+                        index
+                    ];
+
+                }
+            );
+
+
+        renderSurahs(
+            favoriteList
+        );
+
+    }
+);
+
+
+/* =====================================================
+   DARK MODE
+===================================================== */
+
+document
+.getElementById("darkBtn")
+.addEventListener(
+    "click",
+    function(){
+
+        document.body
+            .classList
+            .toggle("dark");
+
+
+        localStorage.setItem(
+            "quranDark",
+            document.body
+                .classList
+                .contains("dark")
+        );
+
+    }
+);
+
+
+/* =====================================================
+   LOAD DARK MODE
+===================================================== */
+
+if(
+    localStorage.getItem(
+        "quranDark"
+    ) === "true"
+){
+
+    document.body
+        .classList
+        .add("dark");
+
+}
+
+
+/* =====================================================
+   START APP
+===================================================== */
+
+renderSurahs(
+    surahs
+);
+
+</script>
+
+</body>
+</html>
